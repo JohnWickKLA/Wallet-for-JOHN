@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101722">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="My Wallet">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>My Wallet | Personal Finance</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111a;--panel:#121c29;--panel2:#182536;--line:#26364a;--text:#edf3fb;--muted:#93a4b9;--green:#43d6a0;--red:#ff7185;--blue:#78a9ff;--gold:#f4c66a;--shadow:0 12px 35px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1b3651 0,transparent 36%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:24px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#4b8cff,#4bd6a4);display:grid;place-items:center;color:#07131e;font-size:23px;font-weight:900}.brand h1{font-size:22px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px;letter-spacing:1.3px}.local{border:1px solid #285943;color:#7ce0b4;background:#123025;border-radius:30px;padding:8px 12px;font-size:12px}
+h2{font-size:17px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,#172536,#111b28);border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:var(--shadow)}.balance{grid-column:span 3;background:linear-gradient(115deg,#1c3852,#172a3b 60%,#183b39);border-color:#31526a;padding:23px}.eyebrow{color:#b8c9dc;font-size:13px}.big{font-size:clamp(27px,5vw,38px);font-weight:750;letter-spacing:-1px;margin:7px 0 17px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stat{border-top:1px solid #ffffff25;padding-top:12px}.stat small{color:#c1d0df}.stat strong{display:block;font-size:19px;margin-top:4px}.income{color:var(--green)}.expense{color:var(--red)}
+.main{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:15px}.section{margin-top:15px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;background:#0c1520;border:1px solid #304258;border-radius:11px;color:var(--text);padding:12px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--blue)}.row{display:flex;gap:9px}.row>*{flex:1;min-width:0}.tabs{display:flex;background:#0b1420;padding:4px;border-radius:12px;margin-bottom:14px}.tabs button{flex:1;border:0;background:transparent;color:var(--muted);padding:10px;border-radius:9px;cursor:pointer;font:inherit}.tabs button.active{background:#263b52;color:#fff}.btn{border:0;border-radius:11px;padding:12px 15px;font:600 14px inherit;cursor:pointer;background:#78a9ff;color:#081421}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:#26384d;color:#dce8f6}.btn.danger{background:#462532;color:#ffb2bf}.btn.full{width:100%}.form-actions{display:flex;gap:8px}.hidden{display:none!important}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.monthnav{display:flex;align-items:center;gap:9px}.monthnav button{background:#26384d;color:#fff;border:0;border-radius:9px;padding:8px 12px;cursor:pointer}.monthnav strong{min-width:115px;text-align:center}.filters{display:grid;grid-template-columns:1.3fr .8fr;gap:8px;margin-bottom:12px}
+.item{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #26364a}.item:last-child{border-bottom:0}.ico{width:39px;height:39px;border-radius:12px;background:#24364a;display:grid;place-items:center;font-size:17px}.iteminfo{flex:1;min-width:0}.iteminfo strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.iteminfo small{color:var(--muted);font-size:11px}.itemamount{text-align:right;font-weight:700;font-size:14px;white-space:nowrap}.actions{display:flex;gap:5px;margin-left:5px}.mini{border:1px solid #34485e;background:#1a2a3d;color:#cbd8e8;border-radius:8px;padding:6px 8px;cursor:pointer}.empty{text-align:center;padding:30px 10px;color:var(--muted)}
+.budgetline{margin:13px 0}.budgettop{display:flex;justify-content:space-between;gap:10px;font-size:13px}.track{height:9px;background:#29394b;border-radius:20px;overflow:hidden;margin-top:7px}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#4b9dff,#43d6a0)}.fill.warn{background:linear-gradient(90deg,#f4c66a,#ff7185)}
+.chartwrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.donut{width:160px;height:160px;flex:0 0 160px}.legend{flex:1;min-width:145px}.legendrow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;margin:9px 0;color:#d5e0ec}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}.muted{color:var(--muted)}.note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:14px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e7f7ef;color:#0b3021;padding:11px 16px;border-radius:12px;font-size:13px;box-shadow:var(--shadow);display:none;z-index:9}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.balance{grid-column:span 2}.main{grid-template-columns:1fr}.wrap{padding:18px 13px 38px}.card{padding:16px}.top{align-items:flex-start}.local{font-size:10px}.filters{grid-template-columns:1fr}.item{gap:8px}.actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">฿</div><div><h1>My Wallet</h1><p>PERSONAL FINANCE TRACKER</p></div></div><div class="local" id="storageStatus">● กำลังเชื่อมต่อฐานข้อมูล</div></header>
+<section class="grid">
+ <div class="card balance"><div class="eyebrow">ยอดคงเหลือสุทธิ · เดือนที่เลือก</div><div class="big" id="balance">฿0.00</div><div class="stats"><div class="stat"><small>↙ รายรับ</small><strong class="income" id="income">฿0.00</strong></div><div class="stat"><small>↗ รายจ่าย</small><strong class="expense" id="expense">฿0.00</strong></div></div></div>
+ <div class="card"><div class="eyebrow">จำนวนรายการ</div><div class="big" style="font-size:27px" id="count">0</div><small class="muted">รายการในเดือนนี้</small></div>
+ <div class="card"><div class="eyebrow">งบประมาณรวม</div><div class="big" style="font-size:27px" id="budgetTotal">฿0</div><small class="muted">งบรายจ่ายต่อเดือน</small></div>
+ <div class="card"><div class="eyebrow">ใช้ไปจากงบ</div><div class="big" style="font-size:27px" id="budgetUsed">0%</div><small class="muted" id="budgetRemain">ยังไม่ได้ตั้งงบ</small></div>
+</section>
+<div class="main">
+<section class="card">
+ <h2 id="formTitle">＋ เพิ่มรายการ</h2>
+ <div class="tabs"><button id="incomeTab" class="active" type="button">รายรับ</button><button id="expenseTab" type="button">รายจ่าย</button></div>
+ <form id="entryForm">
+  <div class="field"><label for="desc">รายละเอียด</label><input id="desc" maxlength="80" placeholder="เช่น เงินเดือน, ค่าอาหาร" required></div>
+  <div class="row"><div class="field"><label for="amount">จำนวนเงิน (บาท)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div><div class="field"><label for="date">วันที่</label><input id="date" type="date" required></div></div>
+  <div class="row"><div class="field"><label for="category">หมวดหมู่</label><select id="category"></select></div><div class="field"><label for="note">หมายเหตุ (ไม่บังคับ)</label><input id="note" maxlength="120" placeholder="รายละเอียดเพิ่มเติม"></div></div>
+  <div class="form-actions"><button class="btn full" id="saveBtn" type="submit">บันทึกรายการ</button><button class="btn secondary hidden" id="cancelEdit" type="button">ยกเลิก</button></div>
+ </form>
+ <p class="note">ข้อมูลจัดเก็บด้วย IndexedDB ในอุปกรณ์นี้ ไม่ส่งขึ้นเซิร์ฟเวอร์ หากต้องการติดตั้งบนหน้าจอหลัก ให้เปิดแอปผ่านลิงก์ HTTPS ใน Safari แล้วเลือก แชร์ → เพิ่มไปยังหน้าจอโฮม</p>
+</section>
+<section class="card">
+ <h2>◉ สัดส่วนรายจ่าย</h2>
+ <div class="chartwrap"><svg class="donut" id="donut" viewBox="0 0 160 160" role="img" aria-label="กราฟสัดส่วนรายจ่าย"><circle cx="80" cy="80" r="57" fill="none" stroke="#29394b" stroke-width="22"/><text x="80" y="76" text-anchor="middle" fill="#edf3fb" font-size="13">รายจ่าย</text><text id="donutTotal" x="80" y="96" text-anchor="middle" fill="#edf3fb" font-size="12">฿0</text></svg><div class="legend" id="legend"><div class="muted">ยังไม่มีข้อมูลรายจ่าย</div></div></div>
+</section>
+</div>
+<section class="card section">
+ <div class="toolbar"><h2 style="margin:0">▤ ประวัติรายการ</h2><div class="monthnav"><button id="prevMonth" aria-label="เดือนก่อน">‹</button><strong id="monthLabel"></strong><button id="nextMonth" aria-label="เดือนถัดไป">›</button></div></div>
+ <div class="filters"><input id="search" placeholder="ค้นหารายการหรือหมายเหตุ…"><select id="typeFilter"><option value="all">ทุกประเภท</option><option value="income">รายรับ</option><option value="expense">รายจ่าย</option></select></div>
+ <div id="entries"></div>
+ <div class="row" style="margin-top:14px"><button class="btn secondary" id="exportBtn" type="button">↓ ส่งออก CSV</button><button class="btn secondary" id="backupBtn" type="button">สำรองข้อมูล JSON</button><label class="btn secondary" style="text-align:center;cursor:pointer">นำเข้า JSON<input id="importFile" type="file" accept=".json,application/json" style="display:none"></label></div>
+</section>
+<section class="card section">
+ <div class="toolbar"><h2 style="margin:0">◎ งบประมาณรายเดือน</h2><span class="muted" id="budgetMonth"></span></div>
+ <form id="budgetForm" class="row"><div class="field"><label for="budgetCategory">หมวดหมู่</label><select id="budgetCategory"></select></div><div class="field"><label for="budgetAmount">งบประมาณ (บาท)</label><input id="budgetAmount" type="number" min="0" step="0.01" placeholder="เช่น 5000" required></div><div style="align-self:end;padding-bottom:12px"><button class="btn" type="submit">ตั้งงบ</button></div></form>
+ <div id="budgets"></div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const incomeCats=['เงินเดือน','รายได้เสริม','โบนัส','ดอกเบี้ย/ปันผล','อื่นๆ'];
+const expenseCats=['อาหาร','เดินทาง','ที่พัก','ช้อปปิ้ง','บิลและค่าน้ำไฟ','สุขภาพ','การศึกษา','ความบันเทิง','ครอบครัว','อื่นๆ'];
+const colors=['#78a9ff','#43d6a0','#f4c66a','#c49bff','#ff8c9d','#65c8d0','#ffad70','#a7c77a','#e28acb','#9baec5'];
+const fmt=n=>'฿'+Number(n||0).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const monthKey=d=>d.slice(0,7);
+const today=new Date();let selectedMonth=monthKey(today.toISOString().slice(0,10));let type='income';let editing=null;
+let entries=[],budgets={};
+let db;
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open('MyWalletDatabase',1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function readDB(key){return new Promise((resolve,reject)=>{const tx=db.transaction('settings','readonly'),req=tx.objectStore('settings').get(key);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function writeDB(key,value){return new Promise((resolve,reject)=>{const tx=db.transaction('settings','readwrite');tx.objectStore('settings').put(value,key);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}
+async function persist(){try{await Promise.all([writeDB('entries',entries),writeDB('budgets',budgets)]);$('storageStatus').textContent='● บันทึกข้อมูลแล้ว'}catch(err){console.error(err);toast('บันทึกไม่สำเร็จ กรุณาสำรองข้อมูล')}}
+
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2300)}
+function cats(){return type==='income'?incomeCats:expenseCats}
+function fillCats(){const old=$('category').value;$('category').innerHTML=cats().map(c=>`<option>${c}</option>`).join('');if(cats().includes(old))$('category').value=old}
+function setType(t){type=t;$('incomeTab').classList.toggle('active',t==='income');$('expenseTab').classList.toggle('active',t==='expense');fillCats()}
+$('incomeTab').onclick=()=>setType('income');$('expenseTab').onclick=()=>setType('expense');
+$('date').value=today.toISOString().slice(0,10);fillCats();
+$('entryForm').onsubmit=e=>{e.preventDefault();const item={id:editing??(crypto.randomUUID?.()||String(Date.now())),type,desc:$('desc').value.trim(),amount:Number($('amount').value),date:$('date').value,category:$('category').value,note:$('note').value.trim()};if(!item.desc||!item.date||!(item.amount>0))return;if(editing){entries=entries.map(x=>x.id===editing?item:x);toast('แก้ไขรายการแล้ว')}else{entries.push(item);toast('บันทึกรายการแล้ว')}persist();resetForm();render()};
+function resetForm(){editing=null;$('entryForm').reset();$('date').value=today.toISOString().slice(0,10);$('formTitle').textContent='＋ เพิ่มรายการ';$('saveBtn').textContent='บันทึกรายการ';$('cancelEdit').classList.add('hidden');setType('income')}
+$('cancelEdit').onclick=resetForm;
+function edit(id){const x=entries.find(e=>e.id===id);if(!x)return;editing=id;setType(x.type);$('desc').value=x.desc;$('amount').value=x.amount;$('date').value=x.date;$('category').value=x.category;$('note').value=x.note||'';$('formTitle').textContent='✎ แก้ไขรายการ';$('saveBtn').textContent='บันทึกการแก้ไข';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+function remove(id){if(!confirm('ต้องการลบรายการนี้ใช่ไหม?'))return;entries=entries.filter(e=>e.id!==id);persist();render();toast('ลบรายการแล้ว')}
+function monthEntries(){return entries.filter(e=>monthKey(e.date)===selectedMonth)}
+function sum(a,t){return a.filter(e=>e.type===t).reduce((s,e)=>s+e.amount,0)}
+function thMonth(k){const [y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('th-TH',{month:'long',year:'numeric'})}
+function render(){const list=monthEntries(),inc=sum(list,'income'),exp=sum(list,'expense'),b=budgets[selectedMonth]||{};const totalBudget=Object.values(b).reduce((s,n)=>s+Number(n),0);$('balance').textContent=fmt(inc-exp);$('income').textContent=fmt(inc);$('expense').textContent=fmt(exp);$('count').textContent=list.length;$('budgetTotal').textContent=fmt(totalBudget);$('budgetUsed').textContent=totalBudget?Math.round(exp/totalBudget*100)+'%':'0%';$('budgetRemain').textContent=totalBudget?(exp>totalBudget?'เกินงบ '+fmt(exp-totalBudget):'เหลืองบ '+fmt(totalBudget-exp)):'ยังไม่ได้ตั้งงบ';$('monthLabel').textContent=thMonth(selectedMonth);$('budgetMonth').textContent=thMonth(selectedMonth);renderEntries();renderChart(list);renderBudgets(b, list)}
+function renderEntries(){const q=$('search').value.toLowerCase(),f=$('typeFilter').value;const arr=monthEntries().filter(e=>(f==='all'||e.type===f)&&[e.desc,e.category,e.note||''].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));if(!arr.length){$('entries').innerHTML='<div class="empty">ไม่มีรายการที่ตรงกับเงื่อนไขนี้</div>';return}$('entries').innerHTML=arr.map(e=>`<div class="item"><div class="ico">${e.type==='income'?'↙':'↗'}</div><div class="iteminfo"><strong>${esc(e.desc)}</strong><small>${esc(e.category)} · ${new Date(e.date+'T00:00:00').toLocaleDateString('th-TH')}${e.note?' · '+esc(e.note):''}</small></div><div class="itemamount ${e.type}">${e.type==='income'?'+':'−'}${fmt(e.amount)}</div><div class="actions"><button class="mini" data-edit="${e.id}" aria-label="แก้ไข">✎</button><button class="mini" data-del="${e.id}" aria-label="ลบ">×</button></div></div>`).join('');$('entries').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(b.dataset.edit));$('entries').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>remove(b.dataset.del))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderChart(list){const grouped={};list.filter(e=>e.type==='expense').forEach(e=>grouped[e.category]=(grouped[e.category]||0)+e.amount);const data=Object.entries(grouped).sort((a,b)=>b[1]-a[1]),total=data.reduce((s,x)=>s+x[1],0);$('donutTotal').textContent=total?fmt(total):'฿0';let offset=0,parts='';data.forEach(([name,val],i)=>{const pct=val/total,circ=2*Math.PI*57;parts+=`<circle cx="80" cy="80" r="57" fill="none" stroke="${colors[i%colors.length]}" stroke-width="22" stroke-dasharray="${pct*circ} ${circ}" stroke-dashoffset="${-offset*circ}" transform="rotate(-90 80 80)"/>`;offset+=pct});$('donut').querySelectorAll('.slice').forEach(x=>x.remove());$('donut').insertAdjacentHTML('beforeend',parts.replace(/<circle/g,'<circle class="slice"'));$('legend').innerHTML=data.length?data.map(([n,v],i)=>`<div class="legendrow"><span><i class="dot" style="background:${colors[i%colors.length]}"></i>${esc(n)}</span><b>${Math.round(v/total*100)}%</b></div>`).join(''):'<div class="muted">ยังไม่มีข้อมูลรายจ่าย</div>'}
+function renderBudgets(b,list){const cats=Object.keys(b);$('budgets').innerHTML=cats.length?cats.map((c,i)=>{const spent=list.filter(e=>e.type==='expense'&&e.category===c).reduce((s,e)=>s+e.amount,0),limit=Number(b[c]),pct=limit?spent/limit*100:0;return `<div class="budgetline"><div class="budgettop"><b>${esc(c)}</b><span>${fmt(spent)} / ${fmt(limit)} <button class="mini" data-bdel="${esc(c)}">ลบ</button></span></div><div class="track"><div class="fill ${pct>=85?'warn':''}" style="width:${Math.min(100,pct)}%"></div></div><small class="muted">${pct>=100?'เกินงบแล้ว':pct>=85?'ใกล้ถึงงบประมาณ':`ใช้ไป ${Math.round(pct)}%`}</small></div>`}).join(''):'<div class="empty">ยังไม่ได้ตั้งงบประมาณในเดือนนี้</div>';$('budgets').querySelectorAll('[data-bdel]').forEach(x=>x.onclick=()=>{delete b[x.dataset.bdel];budgets[selectedMonth]=b;persist();render()})}
+$('budgetCategory').innerHTML=expenseCats.map(c=>`<option>${c}</option>`).join('');
+$('budgetForm').onsubmit=e=>{e.preventDefault();const c=$('budgetCategory').value,n=Number($('budgetAmount').value);if(!(n>0))return;budgets[selectedMonth]=budgets[selectedMonth]||{};budgets[selectedMonth][c]=n;persist();$('budgetAmount').value='';render();toast('ตั้งงบประมาณแล้ว')};
+$('prevMonth').onclick=()=>{const [y,m]=selectedMonth.split('-').map(Number),d=new Date(y,m-2,1);selectedMonth=monthKey(d.toISOString().slice(0,10));render()};
+$('nextMonth').onclick=()=>{const [y,m]=selectedMonth.split('-').map(Number),d=new Date(y,m,1);selectedMonth=monthKey(d.toISOString().slice(0,10));render()};
+$('search').oninput=renderEntries;$('typeFilter').onchange=renderEntries;
+$('exportBtn').onclick=()=>{const rows=[['วันที่','ประเภท','รายละเอียด','หมวดหมู่','จำนวนเงิน','หมายเหตุ'],...monthEntries().map(e=>[e.date,e.type==='income'?'รายรับ':'รายจ่าย',e.desc,e.category,e.amount,e.note||''])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');download(csv,`my-wallet-${selectedMonth}.csv`,'text/csv;charset=utf-8');toast('ส่งออก CSV แล้ว')};
+$('backupBtn').onclick=()=>{download(JSON.stringify({entries,budgets},null,2),`my-wallet-backup-${today.toISOString().slice(0,10)}.json`,'application/json');toast('สร้างไฟล์สำรองแล้ว')};
+$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());if(!Array.isArray(obj.entries)||typeof obj.budgets!=='object')throw Error();if(!confirm('นำเข้าข้อมูลจะแทนที่ข้อมูลปัจจุบัน ต้องการดำเนินการหรือไม่?'))return;entries=obj.entries;budgets=obj.budgets;persist();render();toast('นำเข้าข้อมูลแล้ว')}catch{alert('ไฟล์ไม่ถูกต้องหรือรูปแบบไม่รองรับ')}e.target.value=''};
+function download(content,name,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+(async()=>{try{db=await openDB();entries=await readDB('entries');budgets=await readDB('budgets');if(entries===undefined){try{entries=JSON.parse(localStorage.getItem('mywallet_entries')||'[]')}catch{entries=[]}}if(budgets===undefined){try{budgets=JSON.parse(localStorage.getItem('mywallet_budgets')||'{}')}catch{budgets={}}}entries=Array.isArray(entries)?entries:[];budgets=budgets&&typeof budgets==='object'?budgets:{};await persist();$('storageStatus').textContent='● ฐานข้อมูลพร้อมใช้งาน';render()}catch(err){console.error(err);$('storageStatus').textContent='ไม่สามารถเปิดฐานข้อมูลได้';alert('ไม่สามารถเปิดฐานข้อมูลถาวรได้ กรุณาเปิดผ่าน Safari หรือเบราว์เซอร์ที่รองรับ IndexedDB')}})();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn))}
+})();
+</script>
+</body></html>
